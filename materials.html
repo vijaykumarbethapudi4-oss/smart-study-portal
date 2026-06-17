@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>B.Tech Study Hub</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #1f1c2c, #928dab);
+        color: white;
+    }
+
+    header {
+        text-align: center;
+        padding: 25px;
+        font-size: 32px;
+        font-weight: bold;
+        background: rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .container {
+        padding: 30px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: 0.4s;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+    }
+
+    h3 {
+        margin-bottom: 10px;
+    }
+
+    a {
+        display: inline-block;
+        margin: 6px 5px;
+        padding: 8px 12px;
+        background: linear-gradient(45deg, #ff7e5f, #feb47b);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    a:hover {
+        background: linear-gradient(45deg, #6a11cb, #2575fc);
+        transform: scale(1.1);
+    }
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+    }
+</style>
+</head>
+
+<body>
+
+<header>📚 B.Tech Study Hub</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>DSA</h3>
+        <a href="https://www.youtube.com/results?search_query=data+structures+and+algorithms+tutorial">YouTube</a>
+    </div>
+
+    <div class="card">
+        <h3>Operating Systems</h3>
+        <a href="https://www.youtube.com/results?search_query=operating+systems+tutorial">YouTube</a>
+    </div>
+
+    <div class="card">
+        <h3>DBMS</h3>
+        <a href="https://www.youtube.com/results?search_query=dbms+tutorial">YouTube</a>
+        <a href="https://www.w3schools.com/sql/">W3Schools</a>
+    </div>
+
+    <div class="card">
+        <h3>Web Development</h3>
+        <a href="https://www.w3schools.com/html/">HTML</a>
+        <a href="https://www.w3schools.com/css/">CSS</a>
+        <a href="https://www.w3schools.com/js/">JS</a>
+    </div>
+
+    <div class="card">
+        <h3>Programming</h3>
+        <a href="https://www.w3schools.com/python/">Python</a>
+        <a href="https://www.w3schools.com/cpp/">C++</a>
+    </div>
+
+    <div class="card">
+        <h3>AI / ML</h3>
+        <a href="https://www.youtube.com/results?search_query=artificial+intelligence+tutorial">YouTube</a>
+    </div>
+
+    <div class="card">
+        <h3>💼 Internships & Jobs</h3>
+        <a href="https://internshala.com/">Internshala</a>
+        <a href="https://www.linkedin.com/jobs/">LinkedIn</a>
+        <a href="https://leetcode.com/">LeetCode</a>
+        <a href="https://www.hackerrank.com/">HackerRank</a>
+        <a href="https://www.naukri.com/">Naukri</a>
+    </div>
+
+</div>
+
+<footer>
+    🚀 Premium UI | Smart Study Planner
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Mock Test</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins';}
+
+        body {
+            min-height:100vh;
+            background: linear-gradient(270deg,#1e3c72,#2a5298,#6a11cb);
+            background-size:600% 600%;
+            animation:bgAnim 10s ease infinite;
+            display:flex;justify-content:center;align-items:center;
+            color:white;
+        }
+
+        @keyframes bgAnim {
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        .container {
+            width:90%;max-width:800px;padding:30px;
+            border-radius:20px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(15px);
+            box-shadow:0 8px 32px rgba(0,0,0,0.3);
+            animation:fadeIn 1s ease;
+        }
+
+        h2{text-align:center;margin-bottom:15px;}
+
+        select,button {
+            width:100%;padding:10px;margin:10px 0;
+            border-radius:10px;border:none;
+        }
+
+        button {
+            background:#ff7eb3;color:white;
+            cursor:pointer;transition:0.3s;
+        }
+
+        button:hover {transform:scale(1.05);}
+
+        .question {
+            margin:15px 0;padding:15px;
+            background:rgba(255,255,255,0.2);
+            border-radius:10px;
+        }
+
+        .options label {
+            display:block;margin:5px 0;
+            cursor:pointer;
+        }
+
+        .timer {text-align:right;font-weight:bold;}
+
+        .progress {
+            height:10px;background:rgba(255,255,255,0.2);
+            border-radius:10px;margin-top:15px;
+        }
+
+        .progress-bar {
+            height:100%;width:0%;
+            background:#00ffcc;
+        }
+
+        .result {text-align:center;margin-top:15px;font-size:18px;}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🧠 Smart Mock Test</h2>
+
+    <div class="timer">⏱️ Time: <span id="time">60</span>s</div>
+
+    <select id="subject" onchange="loadQuestions()">
+        <option value="python">Python</option>
+        <option value="c">C</option>
+        <option value="java">Java</option>
+    </select>
+
+    <form id="quizForm"></form>
+
+    <button onclick="submitQuiz()">Submit</button>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <button onclick="goToAI()">🤖 Explain with AI</button>
+
+</div>
+
+<script>
+
+// 📚 Question Bank
+const questions = {
+    python: [
+        {q:"What is Python?", options:["Language","Snake"], ans:0},
+        {q:"Which keyword for function?", options:["def","func"], ans:0},
+        {q:"List is?", options:["Mutable","Immutable"], ans:0}
+    ],
+    c: [
+        {q:"Who developed C?", options:["Dennis Ritchie","Elon Musk"], ans:0},
+        {q:"C is?", options:["Low level","Markup"], ans:0},
+        {q:"Header file?", options:["stdio.h","python.h"], ans:0}
+    ],
+    java: [
+        {q:"Java is?", options:["OOP","Database"], ans:0},
+        {q:"JVM stands for?", options:["Java Virtual Machine","Just VM"], ans:0},
+        {q:"Java file extension?", options:[".java",".py"], ans:0}
+    ]
+};
+
+// Load Questions
+function loadQuestions() {
+    let subject = document.getElementById("subject").value;
+    let form = document.getElementById("quizForm");
+    form.innerHTML = "";
+
+    questions[subject].forEach((item,index)=>{
+        form.innerHTML += `
+        <div class="question">
+            <p>${index+1}. ${item.q}</p>
+            ${item.options.map((opt,i)=>`
+                <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+            `).join("")}
+        </div>`;
+    });
+}
+
+// Timer
+let time = 60;
+let timer = setInterval(()=>{
+    time--;
+    document.getElementById("time").innerText = time;
+    if(time<=0){
+        clearInterval(timer);
+        submitQuiz();
+    }
+},1000);
+
+// Submit
+function submitQuiz(){
+    let subject = document.getElementById("subject").value;
+    let score = 0;
+
+    questions[subject].forEach((q,index)=>{
+        let ans = document.querySelector(`input[name="q${index}"]:checked`);
+        if(ans && parseInt(ans.value) === q.ans){
+            score++;
+        }
+    });
+
+    let total = questions[subject].length;
+    let percent = (score/total)*100;
+
+    document.getElementById("result").innerText =
+        `Score: ${score}/${total} (${percent.toFixed(1)}%)`;
+
+    document.getElementById("progressBar").style.width = percent+"%";
+}
+
+// 🤖 Go to AI Explanation
+function goToAI(){
+    let subject = document.getElementById("subject").value;
+    window.location.href = "/materials?topic=" + subject;
+}
+
+// Initial load
+loadQuestions();
+
+</script>
+
+</body>
+</html>

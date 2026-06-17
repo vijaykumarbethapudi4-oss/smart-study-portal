@@ -1,0 +1,15 @@
+<h1>📅 Study Planner</h1>
+
+{% for t in tasks %}
+<p>{{t[0]}} → {{t[1]}}</p>
+{% endfor %}
+
+<a href="/materials">⬅ Back</a>
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="card">
+<h2>Planner</h2>
+{% for t in tasks %}
+<div class="task">{{t[0]}} - {{t[1]}}</div>
+{% endfor %}
+</div>

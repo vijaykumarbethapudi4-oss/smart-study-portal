@@ -1,0 +1,13 @@
+<h2> Leaderboard</h2>
+
+<table>
+<tr><th>User</th><th>Score</th></tr>
+
+{% for d in data %}
+<tr>
+<td>{{ d[0] }}</td>
+<td>{{ d[1] }}</td>
+</tr>
+{% endfor %}
+
+</table>
